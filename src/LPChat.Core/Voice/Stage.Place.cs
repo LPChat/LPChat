@@ -60,8 +60,6 @@ public sealed partial class Stage
     private const float FarYalms = 60; // from here on nothing is left of it
     private const float SomewhereInHouseVolume = 0.3f; // the DJ is in the same house, and nobody knows how far away
 
-    // outside, where there are no floors to go by, so much higher or lower counts as somewhere else
-    private const float FloorHeight = 4;
     private const float OtherFloorVolume = 0.4f;
     private const float BehindDoorVolume = 0.25f; // in the yard, when nobody knows where the door is, or the other way
 
@@ -155,8 +153,8 @@ public sealed partial class Stage
     /// <summary>
     /// The music comes from one spot: the saved booth, wherever the DJ is, and without one from the DJ, wherever that
     /// is. While the game doesn't show them it is where we last saw them. If the spot isn't around us it depends on
-    /// what we know of it: from the house to the yard and the other way it comes through the door, and from anywhere
-    /// else it is silent. If it is in the same house, it may be on another floor, and it is as faint as from far away.
+    /// what we know of it: from the house to the outside it comes through the walls, see <see cref="Plot"/>, the other
+    /// way through the door, and from anywhere else it is silent. If it is in the same house, it may be on another floor, and it is as faint as from far away.
     /// Where a DJ hasn't said where they are, nothing is silent for that. Null: the game says nothing.
     /// </summary>
     private Place? WorkOutPlace(StageState current)
@@ -190,6 +188,23 @@ public sealed partial class Stage
         var isElsewhere =
             isAway
             || (booth != null && house != null && !isOutside && !VoiceController.IsInHouse(booth.Room, house));
+        // It plays in the house, and we are outside: on the plot or off it, only how far away the house is counts.
+        if (
+            source == null
+            && inWard
+            && !isElsewhere
+            && !isOutside
+            && HouseNumber.On(here.World, house!) is { } id
+            && HouseNumber.Zone(id) == here.Territory
+            && Plot.Of(id) is { } plot
+        )
+        {
+            if (self is not { } standing)
+                return null;
+            if (plot.Volume(standing) is > 0 and var left)
+                return new(current.Dj, AtVenue.Yard, SoundHere.Faintly(left), MusicFrom.Everywhere, Nowhere);
+            atVenue = AtVenue.Away;
+        }
         if (source == null && (atVenue == AtVenue.Away || isElsewhere))
             return new(current.Dj, AtVenue.Away, Now(place) * 0, MusicFrom.Everywhere, Nowhere);
         if (source == null && throughTheDoor)
@@ -218,15 +233,8 @@ public sealed partial class Stage
                     Floors = between with { Walls = owner.Floors.Rooms.Behind(MusicSpot, spot, between.Theirs, now) },
                 };
             }
-            // a yard can be higher than the street, and that is no other floor
-            var elsewhere = here.House == null && !inWard && MathF.Abs(ownSpot.Y - spot.Y) > FloorHeight;
-            return new(
-                current.Dj,
-                AtVenue.Inside,
-                elsewhere ? SoundHere.Faintly(near * OtherFloorVolume) : SoundHere.Openly(near),
-                from,
-                stand
-            );
+            // outside there are no floors: somebody in the air is only as far away as they are
+            return new(current.Dj, AtVenue.Inside, SoundHere.Openly(near), from, stand);
         }
         if ((djInArea || booth != null) && here.Size != HouseSize.None)
             return new(
