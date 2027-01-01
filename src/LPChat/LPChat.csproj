@@ -1,0 +1,43 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyName>LPChat</AssemblyName>
+    <RootNamespace>LPChat</RootNamespace>
+    <Author>LPChat</Author>
+    <Name>LPChat</Name>
+    <InternalName>LPChat</InternalName>
+    <Punchline>Voice chat for parties, venues, and anyone nearby</Punchline>
+    <!-- OfficialServer: a file with the connection code of one server, which goes into the DLL, see OurServer.cs. Without
+         it players type in the code of a server themselves. -->
+    <WhoComesIn Condition="'$(OfficialServer)' == ''"> The server's owner decides who may come in.</WhoComesIn>
+    <Description>Voice chat for parties, venues, and anyone nearby. Open it with /lpchat.$(WhoComesIn)</Description>
+    <Tags>voice chat;proximity;party;venue;DJ;roleplay</Tags>
+    <AcceptsFeedback>false</AcceptsFeedback>
+    <!-- Dalamud asks the installed plugin for it, and not the list that it came from. -->
+    <IconUrl>https://lpchat.app/icon.png</IconUrl>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Nothing for a debugger goes into the DLL. -->
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LPChat.Core/LPChat.Core.csproj" />
+    <!-- Exactly these versions. Dalamud.NET.Sdk by itself also takes newer ones. -->
+    <PackageReference Update="DalamudPackager" Version="[15.0.0]" />
+    <PackageReference Update="DotNet.ReproducibleBuilds" Version="[1.2.39]" />
+    <!-- The logo and its lettering, Marcellus SC by Astigmatic (SIL Open Font License). Its licence text is in
+         packaging/licences/MarcellusSC.txt and goes into THIRD-PARTY-NOTICES.txt. -->
+    <EmbeddedResource Include="Look/MarcellusSC.ttf" LogicalName="LPChat.MarcellusSC.ttf" />
+    <!-- The letters of custom IDs: a part of Noto Sans Bold by The Noto Project Authors (SIL Open Font License). Its
+         licence text is in packaging/licences/NotoSans.txt and goes into THIRD-PARTY-NOTICES.txt. -->
+    <EmbeddedResource Include="Look/NotoSansBold.ttf" LogicalName="LPChat.NotoSansBold.ttf" />
+    <EmbeddedResource Include="Look/logo/lpchat-logo-64.png" LogicalName="LPChat.logo.png" />
+    <EmbeddedResource Include="Look/logo/lpchat-logo-256.png" LogicalName="LPChat.logo-large.png" />
+    <!-- For a plugin from a folder Dalamud shows images/icon.png beside the DLL: square, and 512 pixels at the most. -->
+    <None Include="Look/logo/lpchat-logo-512.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="../../native/NAudio.Core.props" />
+  <ItemGroup Condition="'$(OfficialServer)' != ''">
+    <EmbeddedResource Include="$(OfficialServer)" LogicalName="official-server" />
+  </ItemGroup>
+</Project>

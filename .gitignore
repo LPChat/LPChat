@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+tools/
+__pycache__/
+packaging/official-server.txt

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Concentus": {
+        "type": "Direct",
+        "requested": "[2.2.2, 2.2.2]",
+        "resolved": "2.2.2",
+        "contentHash": "2B9YmHPKO+k7YpAAnqmiXwiMJnfjfj1C868RszOll2iZWLnGTAiC1q21L/d7CvTan7T+hyqU8dR0Dcy3cpjVfQ=="
+      },
+      "Dalamud.NET.Sdk": {
+        "type": "Direct",
+        "requested": "[15.0.0, 15.0.0]",
+        "resolved": "15.0.0",
+        "contentHash": "aNSEjVUGyycZnqWITyd/0jdpHM+qfH/2nYHLL2pwZP00CyHCS254jwe6nuH4hjOMxYIK+PbAapyWFS5MeOCDzQ=="
+      },
+      "NAudio.Wasapi": {
+        "type": "Direct",
+        "requested": "[2.2.1, 2.2.1]",
+        "resolved": "2.2.1",
+        "contentHash": "lFfXoqacZZe0WqNChJgGYI+XV/n/61LzPHT3C1CJp4khoxeo2sziyX5wzNYWeCMNbsWxFvT3b3iXeY1UYjBhZw=="
+      },
+      "NAudio.WinMM": {
+        "type": "Direct",
+        "requested": "[2.2.1, 2.2.1]",
+        "resolved": "2.2.1",
+        "contentHash": "xFHRFwH4x6aq3IxRbewvO33ugJRvZFEOfO62i7uQJRUNW2cnu6BeBTHUS0JD5KBucZbHZaYqxQG8dwZ47ezQuQ=="
+      },
+      "YellowDogMan.RRNoise.NET": {
+        "type": "Direct",
+        "requested": "[0.1.9, 0.1.9]",
+        "resolved": "0.1.9",
+        "contentHash": "2lqIr0648oA0qiUlbcTshFe4dm010Lyv+BaP2GGKfN+CI5DOrR7tV3X0kwgYvf/V3DDHllflWiQXhWT7+LTsEg=="
+      }
+    }
+  }
+}

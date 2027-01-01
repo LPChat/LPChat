@@ -1,0 +1,60 @@
+LPChat's own changes to libdatachannel 0.25.0, https://github.com/paullouisageneau/libdatachannel, commit af4d275e6a61ba3da7ed83dec8d2edb63f51a2bc.
+The certificate of a link is looked at when the handshake is over, and a program that ends while a link is open just ends.
+The changes are under the MPL-2.0, like the files that they are made in. native/build.py applies them.
+
+diff --git a/src/capi.cpp b/src/capi.cpp
+index f3385b47fc7410618d6885a2e40b6650d7302b99..c58e98aae061e1e0d3b4d1ff2a327865b5243bf1 100644
+--- a/src/capi.cpp
++++ b/src/capi.cpp
+@@ -25,9 +25,11 @@ using std::chrono::milliseconds;
+ 
+ namespace {
+ 
+-std::unordered_map<int, shared_ptr<PeerConnection>> peerConnectionMap;
+-std::unordered_map<int, shared_ptr<DataChannel>> dataChannelMap;
+-std::unordered_map<int, shared_ptr<Track>> trackMap;
++// These four are never taken down. A program can end while links are open, and taking a link down calls whoever waits
++// for it, by a pointer in the last of these maps, which would be gone by then.
++auto &peerConnectionMap = *new std::unordered_map<int, shared_ptr<PeerConnection>>;
++auto &dataChannelMap = *new std::unordered_map<int, shared_ptr<DataChannel>>;
++auto &trackMap = *new std::unordered_map<int, shared_ptr<Track>>;
+ #if RTC_ENABLE_MEDIA
+ std::unordered_map<int, shared_ptr<RtcpSrReporter>> rtcpSrReporterMap;
+ std::unordered_map<int, shared_ptr<RtpPacketizationConfig>> rtpConfigMap;
+@@ -37,7 +39,7 @@ std::unordered_map<int, shared_ptr<RtcpReceivingSession>> rtcpReceivingSessionMa
+ std::unordered_map<int, shared_ptr<WebSocket>> webSocketMap;
+ std::unordered_map<int, shared_ptr<WebSocketServer>> webSocketServerMap;
+ #endif
+-std::unordered_map<int, void *> userPointerMap;
++auto &userPointerMap = *new std::unordered_map<int, void *>;
+ std::mutex mutex;
+ int lastId = 0;
+ 
+diff --git a/src/impl/dtlstransport.cpp b/src/impl/dtlstransport.cpp
+index 04a2c7f62068510a18756f4877d60ba1d13d96d4..ea90c8325eb67d7911882a5e779719bb4e195d24 100644
+--- a/src/impl/dtlstransport.cpp
++++ b/src/impl/dtlstransport.cpp
+@@ -409,6 +409,8 @@ DtlsTransport::DtlsTransport(shared_ptr<IceTransport> lower, certificate_ptr cer
+ 		mbedtls_ssl_conf_max_tls_version(&mConf, MBEDTLS_SSL_VERSION_TLS1_2);
+ 		mbedtls_ssl_conf_authmode(&mConf, MBEDTLS_SSL_VERIFY_OPTIONAL);
+ 		mbedtls_ssl_conf_verify(&mConf, DtlsTransport::CertificateCallback, this);
++		// There is one handshake for each link, so what doRecv() finds at its end holds for all of the link
++		mbedtls_ssl_conf_renegotiation(&mConf, MBEDTLS_SSL_RENEGOTIATION_DISABLED);
+ #if MBEDTLS_VERSION_MAJOR < 4
+ 		mbedtls_ssl_conf_rng(&mConf, mbedtls::random_func, nullptr);
+ #endif
+@@ -559,6 +561,14 @@ void DtlsTransport::doRecv() {
+ 				}
+ 
+ 				if (mbedtls::check(ret, "Handshake failed")) {
++					// The certificate is looked at when the handshake is over
++					{
++						std::lock_guard lock(mSslMutex);
++						auto *crt = const_cast<mbedtls_x509_crt *>(mbedtls_ssl_get_peer_cert(&mSsl));
++						if (!crt || !crt->raw.p || CertificateCallback(this, crt, 0, nullptr) != 0)
++							throw std::runtime_error("A link needs the certificate that was agreed on");
++					}
++
+ 					// RFC 8261: DTLS MUST support sending messages larger than the current path MTU
+ 					// See https://www.rfc-editor.org/rfc/rfc8261.html#section-5
+ 					{

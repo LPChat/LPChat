@@ -1,0 +1,4 @@
+# The same files in every checkout, so the same source gives the same package.
+* text=auto eol=lf
+*.cmd text eol=crlf
+packaging/licences/** -text

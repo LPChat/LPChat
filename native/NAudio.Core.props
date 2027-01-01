@@ -1,0 +1,9 @@
+<Project>
+  <!-- The NAudio.Core.dll that is built here, see SOURCES.txt, instead of the one that NAudio.Wasapi and NAudio.WinMM
+       bring along from NuGet. Every project that needs LPChat.Core imports this. The first line has NuGet leave that
+       package out. packages.lock.json doesn't have it either, so nothing can be restored without that line. -->
+  <ItemGroup>
+    <PrunePackageReference Include="NAudio.Core" Version="2.2.1" />
+    <Reference Include="NAudio.Core" HintPath="$(MSBuildThisFileDirectory)NAudio.Core.dll" />
+  </ItemGroup>
+</Project>

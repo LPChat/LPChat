@@ -1,0 +1,204 @@
+english|English|
+japanese|Japanese|日本語 Nihongo
+german|German|Deutsch
+french|French|Français
+spanish|Spanish|Español Castellano
+portuguese|Portuguese|Português
+brazilian-portuguese|Brazilian Portuguese|Português do Brasil
+italian|Italian|Italiano
+dutch|Dutch|Nederlands Flemish Vlaams
+polish|Polish|Polski
+russian|Russian|Русский
+ukrainian|Ukrainian|Українська
+chinese-mandarin|Chinese (Mandarin)|中文 普通话 國語 Zhongwen
+chinese-cantonese|Chinese (Cantonese)|粵語 廣東話 粤语
+chinese-hokkien|Chinese (Hokkien)|閩南語 Taiwanese Min Nan
+chinese-hakka|Chinese (Hakka)|客家話
+chinese-shanghainese|Chinese (Shanghainese)|上海话 Wu
+korean|Korean|한국어 Hangugeo
+tagalog|Tagalog|Filipino Pilipino
+cebuano|Cebuano|Bisaya Binisaya
+ilocano|Ilocano|Ilokano
+hiligaynon|Hiligaynon|Ilonggo
+thai|Thai|ไทย
+vietnamese|Vietnamese|Tiếng Việt
+indonesian|Indonesian|Bahasa Indonesia
+malay|Malay|Bahasa Melayu
+javanese|Javanese|Basa Jawa
+sundanese|Sundanese|Basa Sunda
+balinese|Balinese|Basa Bali
+burmese|Burmese|မြန်မာ Myanmar
+khmer|Khmer|ខ្មែរ Cambodian
+lao|Lao|ລາວ
+hmong|Hmong|Hmoob
+hindi|Hindi|हिन्दी
+urdu|Urdu|اردو
+bengali|Bengali|বাংলা Bangla
+punjabi|Punjabi|ਪੰਜਾਬੀ
+gujarati|Gujarati|ગુજરાતી
+marathi|Marathi|मराठी
+tamil|Tamil|தமிழ்
+telugu|Telugu|తెలుగు
+kannada|Kannada|ಕನ್ನಡ
+malayalam|Malayalam|മലയാളം
+odia|Odia|ଓଡ଼ିଆ Oriya
+assamese|Assamese|অসমীয়া
+nepali|Nepali|नेपाली
+sinhala|Sinhala|සිංහල Sinhalese
+sindhi|Sindhi|سنڌي
+kashmiri|Kashmiri|کٲشُر
+konkani|Konkani|कोंकणी
+maithili|Maithili|मैथिली
+bhojpuri|Bhojpuri|भोजपुरी
+sanskrit|Sanskrit|संस्कृतम्
+dzongkha|Dzongkha|རྫོང་ཁ Bhutanese
+tibetan|Tibetan|བོད་སྐད་
+dhivehi|Dhivehi|ދިވެހި Maldivian
+arabic|Arabic|العربية
+hebrew|Hebrew|עברית
+yiddish|Yiddish|ייִדיש
+persian|Persian|فارسی Farsi Dari
+tajik|Tajik|Тоҷикӣ
+pashto|Pashto|پښتو
+kurdish|Kurdish|Kurdî کوردی
+balochi|Balochi|بلوچی
+turkish|Turkish|Türkçe
+azerbaijani|Azerbaijani|Azərbaycanca Azeri
+kazakh|Kazakh|Қазақша
+uzbek|Uzbek|Oʻzbekcha
+turkmen|Turkmen|Türkmençe
+kyrgyz|Kyrgyz|Кыргызча
+uyghur|Uyghur|ئۇيغۇرچە
+tatar|Tatar|Татарча
+bashkir|Bashkir|Башҡортса
+chuvash|Chuvash|Чӑвашла
+chechen|Chechen|Нохчийн
+ossetian|Ossetian|Ирон
+mongolian|Mongolian|Монгол
+armenian|Armenian|Հայերեն
+georgian|Georgian|ქართული
+greek|Greek|Ελληνικά
+swedish|Swedish|Svenska
+norwegian|Norwegian|Norsk Bokmål Nynorsk
+danish|Danish|Dansk
+finnish|Finnish|Suomi
+icelandic|Icelandic|Íslenska
+faroese|Faroese|Føroyskt
+sami|Sámi|Davvisámegiella Saami
+estonian|Estonian|Eesti
+latvian|Latvian|Latviešu
+lithuanian|Lithuanian|Lietuvių
+czech|Czech|Čeština
+slovak|Slovak|Slovenčina
+hungarian|Hungarian|Magyar
+romanian|Romanian|Română Moldovan
+bulgarian|Bulgarian|Български
+serbian|Serbian|Српски Srpski
+croatian|Croatian|Hrvatski
+bosnian|Bosnian|Bosanski
+montenegrin|Montenegrin|Crnogorski
+slovenian|Slovenian|Slovenščina
+macedonian|Macedonian|Македонски
+albanian|Albanian|Shqip
+belarusian|Belarusian|Беларуская
+rusyn|Rusyn|Русиньскый
+romani|Romani|Romani čhib
+catalan|Catalan|Català Valencian Valencià
+galician|Galician|Galego
+basque|Basque|Euskara
+occitan|Occitan|Lenga d'òc
+breton|Breton|Brezhoneg
+corsican|Corsican|Corsu
+sardinian|Sardinian|Sardu
+sicilian|Sicilian|Sicilianu
+neapolitan|Neapolitan|Napulitano
+venetian|Venetian|Vèneto
+friulian|Friulian|Furlan
+romansh|Romansh|Rumantsch
+swiss-german|Swiss German|Schwiizerdütsch
+bavarian|Bavarian|Boarisch
+low-german|Low German|Plattdüütsch
+luxembourgish|Luxembourgish|Lëtzebuergesch
+frisian|Frisian|Frysk
+limburgish|Limburgish|Limburgs
+afrikaans|Afrikaans|
+irish|Irish|Gaeilge
+scottish-gaelic|Scottish Gaelic|Gàidhlig
+scots|Scots|
+welsh|Welsh|Cymraeg
+cornish|Cornish|Kernewek
+manx|Manx|Gaelg
+maltese|Maltese|Malti
+latin|Latin|Latina
+esperanto|Esperanto|
+interlingua|Interlingua|
+toki-pona|Toki Pona|
+swahili|Swahili|Kiswahili
+amharic|Amharic|አማርኛ
+tigrinya|Tigrinya|ትግርኛ
+oromo|Oromo|Afaan Oromoo
+somali|Somali|Soomaali
+hausa|Hausa|
+yoruba|Yoruba|Yorùbá
+igbo|Igbo|
+fula|Fula|Fulfulde Pulaar
+wolof|Wolof|
+akan|Akan|Twi Fante
+ewe|Ewe|Eʋegbe
+ga|Ga|
+bambara|Bambara|Bamanankan
+lingala|Lingala|Lingála
+kongo|Kongo|Kikongo
+luganda|Luganda|Ganda
+kinyarwanda|Kinyarwanda|
+kirundi|Kirundi|Rundi
+kikuyu|Kikuyu|Gikuyu
+luo|Luo|Dholuo
+chichewa|Chichewa|Nyanja
+bemba|Bemba|Ichibemba
+shona|Shona|chiShona
+zulu|Zulu|isiZulu
+xhosa|Xhosa|isiXhosa
+ndebele|Ndebele|isiNdebele
+sotho|Sotho|Sesotho
+tswana|Tswana|Setswana
+swazi|Swazi|siSwati
+tsonga|Tsonga|Xitsonga
+venda|Venda|Tshivenda
+malagasy|Malagasy|
+berber|Berber|Tamazight ⵜⴰⵎⴰⵣⵉⵖⵜ Kabyle
+haitian-creole|Haitian Creole|Kreyòl ayisyen
+jamaican-patois|Jamaican Patois|Patwa
+cape-verdean-creole|Cape Verdean Creole|Kriolu
+mauritian-creole|Mauritian Creole|Morisien
+papiamento|Papiamento|
+nigerian-pidgin|Nigerian Pidgin|Naija
+tok-pisin|Tok Pisin|
+quechua|Quechua|Runasimi
+aymara|Aymara|Aymar aru
+guarani|Guarani|Avañe'ẽ
+nahuatl|Nahuatl|Nāhuatl
+maya|Maya|Yucatec Màaya
+k-iche|K'iche'|Quiché
+mapudungun|Mapudungun|Mapuche
+navajo|Navajo|Diné bizaad
+cherokee|Cherokee|ᏣᎳᎩ
+cree|Cree|ᓀᐦᐃᔭᐍᐏᐣ
+ojibwe|Ojibwe|Anishinaabemowin
+inuktitut|Inuktitut|ᐃᓄᒃᑎᑐᑦ
+greenlandic|Greenlandic|Kalaallisut
+hawaiian|Hawaiian|ʻŌlelo Hawaiʻi
+maori|Māori|Te reo Maori
+samoan|Samoan|Gagana Samoa
+tongan|Tongan|Lea faka-Tonga
+fijian|Fijian|Vosa Vakaviti
+tahitian|Tahitian|Reo Tahiti
+chamorro|Chamorro|CHamoru
+ainu|Ainu|アイヌ イタㇰ
+okinawan|Okinawan|うちなーぐち
+american-sign-language|American Sign Language|ASL
+british-sign-language|British Sign Language|BSL Auslan
+japanese-sign-language|Japanese Sign Language|JSL 日本手話
+french-sign-language|French Sign Language|LSF
+german-sign-language|German Sign Language|DGS
+international-sign|International Sign|

@@ -1,0 +1,3 @@
+# The logo stays byte for byte as it was made, whatever its lines end with.
+* -text
+.gitattributes text eol=lf
