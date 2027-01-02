@@ -123,6 +123,19 @@ public sealed partial class VoiceController
         && room.StartsWith(house[..(dot + 1)], StringComparison.Ordinal)
         && room.EndsWith(house[dot..], StringComparison.Ordinal);
 
+    /// <summary>
+    /// The house that an area on our world is the inside of, as in <see cref="CommunityView.House"/>. Null: it is in
+    /// none, or in one without a yard.
+    /// </summary>
+    internal static string? HouseOf(uint world, string room) =>
+        room.IndexOf('.') is > 0 and var dot
+        && room.LastIndexOf(".h", StringComparison.Ordinal) is > 0 and var number
+        && room[..dot] + room[number..] is var house
+        && HouseNumber.On(world, house) is { } id
+        && HouseNumber.HasYard(id)
+            ? house
+            : null;
+
     /// <summary>In the yard of this house, by what the game says at this moment.</summary>
     private bool InYard(GameLocation here, string house)
     {

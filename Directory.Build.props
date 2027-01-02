@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- The version of everything in here. The plugin sends it to the server. -->
-    <Version>1.0.4.0</Version>
+    <Version>1.0.5.0</Version>
     <!-- The day this version was made. It is part of what is signed, so it is changed by hand, together with the version. -->
     <ReleaseDate>2026-12-31</ReleaseDate>
     <!-- The same source gives the same DLLs: these keep the git commit, the git remote and the build folder out of them. -->

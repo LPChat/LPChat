@@ -162,7 +162,11 @@ public sealed partial class Stage
         if (owner.Where is not { } here)
             return null;
         var (community, self) = (owner.Communities.Current, owner.Standing?.At);
-        var (booth, house) = (community?.Booth, community?.House);
+        var booth = community?.Booth;
+        // A booth says which house it is in, whether the owner has linked that one, another one or none.
+        if (booth != null && VoiceController.HouseOf(here.World, booth.Room) is { } around)
+            community = community! with { House = around };
+        var house = community?.House;
         var seen = current.DjName is { } dj ? owner.Find(dj) : null;
         if (seen is { } s)
             lastDjSpot = (current.DjName!, here.Room, s.At);
